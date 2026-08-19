@@ -294,7 +294,7 @@ For a production version, the same UI can be extended with:
 
 **Repository:** `https://github.com/rajveerrs7/chat-interface-darwix.ai`
 
-**Live Demo:** ``
+**Live Demo:** `https://chat-interface-darwix-ai-one.vercel.app/`
 
 **Screenshots:** Add screenshots of the desktop and mobile layouts here if required by the submission.
 

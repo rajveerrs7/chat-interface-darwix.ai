@@ -7,6 +7,7 @@ The project implements the required chat experience with message persistence, ty
 ## Features
 
 ### Core chat experience
+
 - Responsive chat layout with:
   - Header
   - Scrollable conversation area
@@ -22,6 +23,7 @@ The project implements the required chat experience with message persistence, ty
 - Automatic focus on the message input
 
 ### Scrolling and large conversations
+
 - Automatically scrolls to the latest message when the user is already near the bottom
 - Does not forcibly scroll when the user is reading older messages
 - Displays a **New messages** button when new content arrives while the user is scrolled up
@@ -29,6 +31,7 @@ The project implements the required chat experience with message persistence, ty
 - Older messages are progressively revealed when the user reaches the top
 
 ### Error handling
+
 - Simulated user-message delivery failures
 - Simulated bot-response failures
 - Error messages are displayed inline
@@ -36,17 +39,20 @@ The project implements the required chat experience with message persistence, ty
 - Retry behavior is handled without losing the existing conversation
 
 ### Session persistence
+
 - Chat history is stored in `localStorage`
 - Existing messages are restored after refreshing/reopening the page
 - Clear Chat removes the saved history and resets the conversation
 
 ### Bot experience
+
 - Animated typing indicator
 - Lightweight local response generator
 - Simulated response/network delays
 - No external backend or API key is required
 
 ### Accessibility
+
 - Semantic `<header>`, `<form>`, `<time>`, and list elements
 - `role="log"` for the conversation
 - `aria-live` support for dynamic conversation updates
@@ -102,10 +108,13 @@ tsconfig.json
 The implementation is split into small, focused components.
 
 ### `ChatWindow`
+
 Acts as the main composition layer and connects the chat state with the UI components.
 
 ### `useChat`
+
 Owns the chat state and behavior:
+
 - Sending messages
 - Simulated delivery failures
 - Bot responses
@@ -115,7 +124,9 @@ Owns the chat state and behavior:
 - Persistence integration
 
 ### `MessageList`
+
 Responsible for:
+
 - Rendering conversation messages
 - Incremental rendering of older messages
 - Typing indicator
@@ -123,12 +134,16 @@ Responsible for:
 - Connecting the conversation to the auto-scroll hook
 
 ### `useAutoScroll`
+
 Tracks the user's scroll position and decides whether new messages should:
+
 - Automatically scroll into view, or
 - Wait for the user to click **New messages**
 
 ### `ChatInput`
+
 Handles:
+
 - Multi-line input
 - Enter/Shift+Enter behavior
 - Character limit
@@ -136,6 +151,7 @@ Handles:
 - Input focus
 
 ### `storage.js`
+
 Provides a small abstraction around `localStorage` for loading, saving, and clearing chat history.
 
 ## Running Locally
@@ -189,34 +205,35 @@ npm run preview
 
 ## Assessment Requirement Mapping
 
-| Requirement | Implementation |
-|---|---|
-| Header | `ChatHeader.jsx` |
-| Scrollable chat area | `MessageList.jsx` |
-| Fixed input area | `ChatInput.jsx` |
-| User/bot styling | `MessageBubble.jsx` |
-| Bot visual indicator | Lucide `Bot` icon |
-| Timestamps | `MessageBubble.jsx` |
-| Timestamp hover details | `Timestamp` component |
-| Multi-line input | `<textarea>` |
-| Enter to send | `ChatInput.jsx` |
-| Shift+Enter | `ChatInput.jsx` |
-| Auto-scroll | `useAutoScroll.js` |
-| Don't interrupt upward scrolling | `useAutoScroll.js` |
-| Error handling | `useChat.js` + `MessageBubble.jsx` |
-| Retry | User and bot retry handlers |
-| Accessibility | ARIA attributes, labels, focus handling |
-| Chat persistence | `storage.js` + `localStorage` |
-| Typing indicator | `TypingIndicator.jsx` |
-| Large conversation handling | Incremental message rendering |
-| Responsive design | Tailwind responsive utilities |
-| Mobile support | Responsive chat sizing/layout |
+| Requirement                      | Implementation                          |
+| -------------------------------- | --------------------------------------- |
+| Header                           | `ChatHeader.jsx`                        |
+| Scrollable chat area             | `MessageList.jsx`                       |
+| Fixed input area                 | `ChatInput.jsx`                         |
+| User/bot styling                 | `MessageBubble.jsx`                     |
+| Bot visual indicator             | Lucide `Bot` icon                       |
+| Timestamps                       | `MessageBubble.jsx`                     |
+| Timestamp hover details          | `Timestamp` component                   |
+| Multi-line input                 | `<textarea>`                            |
+| Enter to send                    | `ChatInput.jsx`                         |
+| Shift+Enter                      | `ChatInput.jsx`                         |
+| Auto-scroll                      | `useAutoScroll.js`                      |
+| Don't interrupt upward scrolling | `useAutoScroll.js`                      |
+| Error handling                   | `useChat.js` + `MessageBubble.jsx`      |
+| Retry                            | User and bot retry handlers             |
+| Accessibility                    | ARIA attributes, labels, focus handling |
+| Chat persistence                 | `storage.js` + `localStorage`           |
+| Typing indicator                 | `TypingIndicator.jsx`                   |
+| Large conversation handling      | Incremental message rendering           |
+| Responsive design                | Tailwind responsive utilities           |
+| Mobile support                   | Responsive chat sizing/layout           |
 
 ## Design Decisions
 
 The visual design uses a warm cream, orange, and dark-red palette to give the assistant a distinctive identity while keeping message content highly readable.
 
 Framer Motion is used selectively for:
+
 - Message entrance/exit animations
 - Typing indicator animation
 - Header/avatar interaction
@@ -275,9 +292,9 @@ For a production version, the same UI can be extended with:
 
 ## Repository / Demo
 
-**Repository:** `<add GitHub/GitLab repository URL>`
+**Repository:** `https://github.com/rajveerrs7/chat-interface-darwix.ai`
 
-**Live Demo:** `<add deployed demo URL>`
+**Live Demo:** ``
 
 **Screenshots:** Add screenshots of the desktop and mobile layouts here if required by the submission.
 
